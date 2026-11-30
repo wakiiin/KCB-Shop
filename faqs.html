@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="format-detection" content="telephone=no">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="KCB Shop – personalized engraved and printed gifts, souvenirs, and giveaways from San Jose Del Monte, Bulacan.">
+    <title>FAQs | KCB Shop</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="icon" href="images/kcb-favicon.png">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" aria-label="KCB Shop home"><img class="logo logo-wide" src="images/kcb-logo-wide.png" alt="KCB Shop logo"></a>
+            <span class="header-tagline">Personalized gifts, souvenirs &amp; giveaways</span>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">☰</button>
+
+            <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="reviews.html">Reviews</a></li>
+                    <li><a href="faqs.html" aria-current="page">FAQs</a></li>
+                    <li class="orders-only"><a href="orders.html">My Orders</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section>
+            <div class="container">
+                <h1 class="center">Frequently Asked Questions</h1>
+
+                <div class="faq-tabs">
+                    <button type="button" class="faq-tab active" data-cat="all">Show All Questions</button>
+                    <button type="button" class="faq-tab" data-cat="delivery">Delivery &amp; Pick-up</button>
+                    <button type="button" class="faq-tab" data-cat="orders">Orders &amp; Account</button>
+                    <button type="button" class="faq-tab" data-cat="payment">Payment</button>
+                    <button type="button" class="faq-tab" data-cat="pricing">Pricing &amp; Bulk Orders</button>
+                    <button type="button" class="faq-tab" data-cat="products">Products &amp; Personalizing</button>
+                </div>
+
+                <div class="faq-list">
+                    <div class="faq-group" data-cat="delivery">
+                        <h2 class="faq-group-title">Delivery &amp; Pick-up</h2>
+                        <div class="faq-item">
+                            <button type="button" class="faq-question">Do I need to give my address? <span>+</span></button>
+                            <div class="faq-answer">Only if you choose Delivery. Pick-up orders do not need a delivery address.</div>
+                        </div>
+                        <div class="faq-item">
+                            <button type="button" class="faq-question">Do you deliver? <span>+</span></button>
+                            <div class="faq-answer">Yes. Delivery is handled by third-party couriers (like Lalamove) and is paid outside of our system. You can also pick up your order.</div>
+                        </div>
+                        <div class="faq-item">
+                            <button type="button" class="faq-question">How long does it take to finish my order? <span>+</span></button>
+                            <div class="faq-answer">Usually 5 days or more, counted after your payment is confirmed. Bulk orders take longer. We will message you when your item is ready for delivery or pick-up.</div>
+                        </div>
+                        <div class="faq-item">
+                            <button type="button" class="faq-question">Where can I pick up my order? <span>+</span></button>
+                            <div class="faq-answer">Choose Pick-up at checkout and the pick-up address will show: Blk 5 Lot 6 Phase G, Merchant Street, Barangay Narra, City of San Jose del Monte, Bulacan. We will message you when your item is ready for pick-up.</div>
+                        </div>
+                    </div>
+                    <div class="faq-group" data-cat="orders">
+                        <h2 class="faq-group-title">Orders &amp; Account</h2>
+                        <div class="faq-item">
+                            <button type="button" class="faq-question">Can I cancel my order? <span>+</span></button>
+                            <div class="faq-answer">Yes, while your order is still In Progress. Open My Orders, choose the order, and press Cancel order.</div>
+                        </div>
+                        <div class="faq-item">
+                            <button type="button" class="faq-question">Do I need an account to order? <span>+</span></button>
+                            <div class="faq-answer">You can look around as a guest, but you need to log in or register to add items to your cart. Once you are logged in, you can see your orders under My Orders.</div>
+                        </div>
+                        <div class="faq-item">
+                            <button type="button" class="faq-question">How do I know my order status? <span>+</span></button>
+                            <div class="faq-answer">Open My Orders to see the steps of your order: Order Placed, Confirming Payment, Preparing Item, Ready for Delivery (or Ready for Pick-up), and then Picked up by Courier and Item Delivered (or Picked up by Customer).</div>
+                        </div>
+                    </div>
+                    <div class="faq-group" data-cat="payment">
+                        <h2 class="faq-group-title">Payment</h2>
+                        <div class="faq-item">
+                            <button type="button" class="faq-question">How can I pay? <span>+</span></button>
+                            <div class="faq-answer">GCash or Bank Transfer. After you place your order, a QR code appears. Scan it, send the exact amount, and we will confirm your payment before we start making your item.</div>
+                        </div>
+                        <div class="faq-item">
+                            <button type="button" class="faq-question">Why do I need to pay before you make my order? <span>+</span></button>
+                            <div class="faq-answer">Our products are custom-made. We ask for payment before production and shipping because personalized items can't be resold.</div>
+                        </div>
+                    </div>
+                    <div class="faq-group" data-cat="pricing">
+                        <h2 class="faq-group-title">Pricing &amp; Bulk Orders</h2>
+                        <div class="faq-item">
+                            <button type="button" class="faq-question">Can I mix and match products in one order? <span>+</span></button>
+                            <div class="faq-answer">Yes. We accept bundling and mix-and-match orders, perfect for events, souvenirs, and corporate giveaways.</div>
+                        </div>
+                        <div class="faq-item">
+                            <button type="button" class="faq-question">Do you accept bulk orders and company giveaways? <span>+</span></button>
+                            <div class="faq-answer">Yes. Bulk orders and corporate giveaways are welcome, and there is no minimum. New corporate clients pay 100% first. Repeat corporate clients pay 50% when we receive the purchase order (P.O.) and the other 50% upon delivery. Message us on Viber or email to plan your order.</div>
+                        </div>
+                        <div class="faq-item">
+                            <button type="button" class="faq-question">Is there a bulk price? <span>+</span></button>
+                            <div class="faq-answer">Yes. The discount is per item, not on the whole order: order 50 pieces or more of one product and that product gets 5% off (other items in the cart stay at the regular price). Tumblers and umbrellas have their own lower bulk price per piece. The discounted price is applied automatically, and the most you can order of one item is 500 pieces.</div>
+                        </div>
+                        <div class="faq-item">
+                            <button type="button" class="faq-question">Is there a minimum order? <span>+</span></button>
+                            <div class="faq-answer">No. There is no minimum order for regular or bulk orders. The 5% bulk discount is per item and starts at 50 pieces of one product.</div>
+                        </div>
+                    </div>
+                    <div class="faq-group" data-cat="products">
+                        <h2 class="faq-group-title">Products &amp; Personalizing</h2>
+                        <div class="faq-item">
+                            <button type="button" class="faq-question">Can I choose the font and color of my text? <span>+</span></button>
+                            <div class="faq-answer">Yes. Open the Text style tab in the Personalize box to pick a font. You can also pick a text color when the item is printed. Engraving has no color choice.</div>
+                        </div>
+                        <div class="faq-item">
+                            <button type="button" class="faq-question">Can I send my own design? <span>+</span></button>
+                            <div class="faq-answer">Yes. Upload your logo, photo, or design in the Personalize box on the product page (JPG or PNG), or message us on Facebook, Viber, or email.</div>
+                        </div>
+                        <div class="faq-item">
+                            <button type="button" class="faq-question">Can you make something that isn't on the list? <span>+</span></button>
+                            <div class="faq-answer">Yes! If you have an idea or a specific product in mind, send us a message on the Contact page, Facebook, Viber, or email and we'll work our magic.</div>
+                        </div>
+                        <div class="faq-item">
+                            <button type="button" class="faq-question">Can you put a photo on my item? <span>+</span></button>
+                            <div class="faq-answer">Yes, on most products. If the product page has a Photo or logo box, you can upload a photo there. A few items (Mongol pencils, stainless cutlery set, kitchen cooking utensils, and the wooden Swiss knife) are name or text only. Some items, like notepads, badges and pins, the PVC bag tag, ref magnets, and the colored wooden keychain, are photo or logo only.</div>
+                        </div>
+                        <div class="faq-item">
+                            <button type="button" class="faq-question">How do I send my name or design? <span>+</span></button>
+                            <div class="faq-answer">Type your name or text, or upload your photo, in the Personalize box on the product page. You can also send it through Viber (0939 939 9136) or email (kcbshop.ph@gmail.com) with your name, contact number, products, and number of pieces (and your delivery address if you want delivery).</div>
+                        </div>
+                        <div class="faq-item">
+                            <button type="button" class="faq-question">What's the difference between engraving and printing? <span>+</span></button>
+                            <div class="faq-answer">Engraving burns your design into wood, bamboo, or steel in one color, and it never fades or peels. Printing adds full color, which is best for photos and colorful logos. Text color can only be chosen for Print, because engraving has no color choice. Some items can be done both ways (choose in the Print Type tab on the product page), and others are Engraving only or Print only.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+
+            <div class="footer-inner">
+                <div class="footer-brand">
+                    <a class="logo-link" href="index.html" aria-label="KCB Shop home"><img class="logo logo-wide" src="images/kcb-logo-wide.png" alt="KCB Shop logo"></a>
+                    <p>KCB Shop (KatheClarkBruce Online Shop) makes personalized and customized gifts, souvenirs, and giveaways from San Jose Del Monte, Bulacan. Uniquely yours, exceptionally crafted.</p>
+                </div>
+                <div class="footer-links">
+                    <h2>Quick Links</h2>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="reviews.html">Reviews</a></li>
+                        <li><a href="faqs.html">FAQs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h2>Find Us</h2>
+                    <ul>
+                        <li>📞 0939 939 9136 (Call, SMS, Viber, WhatsApp)</li>
+                        <li>✉️ <a href="mailto:kcbshop.ph@gmail.com">kcbshop.ph@gmail.com</a></li>
+                        <li>📍 San Jose Del Monte, Bulacan</li>
+                    </ul>
+                </div>
+                <div class="footer-follow">
+                    <h2>Follow Us</h2>
+                    <ul>
+                        <li><a href="https://web.facebook.com/people/KCB-Shop/100063791995135/" target="_blank" rel="noopener">Facebook: KCB Online Shop</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <small>&copy; 2026 KCB Shop. All rights reserved.</small>
+
+                <button class="back-to-top" onclick="scrollToTop()">↑ Back to top</button>
+            </div>
+        </div>
+    </footer>
+
+    <script src="products.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

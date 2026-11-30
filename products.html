@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="format-detection" content="telephone=no">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="KCB Shop – personalized engraved and printed gifts, souvenirs, and giveaways from San Jose Del Monte, Bulacan.">
+    <title>Products | KCB Shop</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="icon" href="images/kcb-favicon.png">
+    <!-- ADDED: free look-alike fonts for the font preview (Comic Sans, Stencil, Times New Roman and Papyrus are paid fonts that many phones do not have). Only the pages that preview fonts load them. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Almendra&family=Comic+Neue&family=Dancing+Script:wght@700&family=Stardos+Stencil&family=Tinos&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" aria-label="KCB Shop home"><img class="logo logo-wide" src="images/kcb-logo-wide.png" alt="KCB Shop logo"></a>
+            <span class="header-tagline">Personalized gifts, souvenirs &amp; giveaways</span>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">☰</button>
+
+            <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="products.html" aria-current="page">Products</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="reviews.html">Reviews</a></li>
+                    <li><a href="faqs.html">FAQs</a></li>
+                    <li class="orders-only"><a href="orders.html">My Orders</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="top-bar">
+        <div class="container top-bar-inner">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                    <li class="breadcrumb-item"><a href="products.html" id="crumbProducts">Products</a></li>
+                    <li class="breadcrumb-item active" aria-current="page" id="detailCrumb"></li>
+                </ol>
+            </nav>
+            <div class="top-bar-account">
+                <span class="account-name" id="accountName"></span>
+                <button type="button" class="login-link" id="loginLink">Log in</button>
+                <a class="cart-link" id="cartLink" href="cart.html">View Cart 🛒<span class="cart-badge" id="cartBadge">0</span></a>
+            </div>
+        </div>
+    </div>
+
+    <main>
+
+        <div id="catalogView">
+            <div class="products-hero">
+                <div class="container">
+
+                    <h1>We got every gift you need<br>for your next occasion!</h1>
+                    <p class="engrave-tagline">Uniquely yours, exceptionally crafted</p>
+                    <p class="engrave-line">Personalized</p>
+                    <p class="engrave-line engrave-sub">Engraved &bull; Printed</p>
+                </div>
+            </div>
+
+            <section>
+                <div class="container shop-layout">
+
+                    <aside class="sidebar">
+                        <h2>Our Products</h2>
+                        <ul>
+                            <li><a href="#cat-drinkware">Drinkware</a></li>
+                            <li><a href="#cat-umbrellas">Umbrellas</a></li>
+                            <li><a href="#cat-bags">Bags &amp; Tags</a></li>
+                            <li><a href="#cat-stationery">Notebooks, Pens &amp; Stationery</a></li>
+                            <li><a href="#cat-tech">Tech &amp; Desk Items</a></li>
+                            <li><a href="#cat-kitchen">Kitchen &amp; Dining</a></li>
+                            <li><a href="#cat-keychains">Keychains, Magnets &amp; Pins</a></li>
+                            <li><a href="#cat-personal">Personal &amp; Lifestyle Items</a></li>
+                        </ul>
+                        <div class="orders-only">
+                            <h2>My Orders</h2>
+                            <ul>
+                                <li><a href="orders.html">View my orders</a></li>
+                            </ul>
+                        </div>
+                    </aside>
+
+                    <div>
+
+                        <div class="shop-tools">
+                            <div class="form-group">
+                                <select id="methodFilter" class="form-select" aria-label="Filter products">
+                                    <option value="all">All products</option>
+                                    <option value="engrave">Engraving</option>
+                                    <option value="print">Print</option>
+                                </select>
+                            </div>
+                        </div>
+                        <p class="empty-note" id="noMatch">No products match this filter.</p>
+
+                    <section class="category-section" id="cat-drinkware">
+                        <h2>Drinkware</h2>
+                        <h3 class="sub-title">Per Piece</h3>
+
+                        <div class="product-grid">
+                            <div class="product-item">
+                                <article class="product-card" data-category="drinkware">
+                                    <img src="images/stainless-tumbler-display-1.jpg" alt="Stainless tumbler, an insulated stainless steel drink bottle that keeps drinks hot or cold, engraved or printed with a name or logo. Photo: blue tumblers with a brand name printed on the side.">
+                                    <h3>Hot &amp; Cold Stainless Tumbler</h3>
+                                    <p class="price">from ₱250.00</p>
+                                    <button type="button" class="btn btn-small view-btn" data-id="2">View &amp; Personalize</button>
+                                </article>
+                            </div>
+                            <div class="product-item">
+                                <article class="product-card" data-category="drinkware">
+                                    <img src="images/bamboo-tumbler-1.jpg" alt="Bamboo tumbler, an insulated drink bottle wrapped in bamboo with a stainless steel lid, laser-engraved with a name or design, for hot or cold drinks. Photo: tumblers engraved with names in script lettering.">
+                                    <h3>Bamboo Tumbler</h3>
+                                    <p class="price">from ₱500.00</p>
+                                    <button type="button" class="btn btn-small view-btn" data-id="3">View &amp; Personalize</button>
+                                </article>
+                            </div>
+                            <div class="product-item">
+                                <article class="product-card" data-category="drinkware">
+                                    <img src="images/mug-1.jpg" alt="Personalized mug, a ceramic or frosted glass mug that is printed with your photo, name, logo or greeting, for coffee, tea or gifts. Photo: boxes of photo mugs.">
+                                    <h3>Personalized Mug</h3>
+                                    <p class="price">from ₱80.00</p>
+                                    <button type="button" class="btn btn-small view-btn" data-id="7">View &amp; Personalize</button>
+                                </article>
+                            </div>
+                        </div>
+                        <h3 class="sub-title">Laser-engraved Tumblers</h3>
+
+                        <div class="product-grid">
+                            <div class="product-item">
+                                <article class="product-card" data-category="drinkware">
+                                    <img src="images/tumbler-black-flip.jpg" alt="Flip-handle tumbler, a large insulated tumbler with a flip-up carrying handle, in black or white, that can be engraved or printed. Photo: the black tumbler with its measurements marked.">
+                                    <h3>Black Flip-Handle Tumbler</h3>
+                                    <p class="price">₱430.00</p>
+                                    <p class="bulk-price">₱345.00 each for 50+ pcs</p>
+                                    <button type="button" class="btn btn-small view-btn" data-id="4">View &amp; Personalize</button>
+                                </article>
+                            </div>
+                            <div class="product-item">
+                                <article class="product-card" data-category="drinkware">
+                                    <img src="images/tumbler-white-flip.jpg" alt="Flip-handle tumbler, a large insulated tumbler with a flip-up carrying handle, in black or white, that can be engraved or printed. Photo: the white tumbler with its measurements marked.">
+                                    <h3>White Flip-Handle Tumbler</h3>
+                                    <p class="price">₱420.00</p>
+                                    <p class="bulk-price">₱340.00 each for 50+ pcs</p>
+                                    <button type="button" class="btn btn-small view-btn" data-id="5">View &amp; Personalize</button>
+                                </article>
+                            </div>
+                            <div class="product-item">
+                                <article class="product-card" data-category="drinkware">
+                                    <img src="images/cream-tumbler.jpg" alt="Cream tumbler with handle and straw, a large insulated tumbler with a carrying handle and drinking straw, engraved with a name. Photo: the cream tumbler engraved with a name.">
+                                    <h3>Cream Tumbler with Handle and Straw</h3>
+                                    <p class="price">₱480.00</p>
+                                    <p class="bulk-price">₱385.00 each for 50+ pcs</p>
+                                    <button type="button" class="btn btn-small view-btn" data-id="6">View &amp; Personalize</button>
+                                </article>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="category-section" id="cat-umbrellas">
+                        <h2>Umbrellas</h2>
+
+                        <div class="product-grid">
+                            <div class="product-item">
+                                <article class="product-card" data-category="umbrellas">
+                                    <img src="images/umbrella-folding.jpg" alt="Umbrella, a rain and sun umbrella that can be printed or engraved with a name or logo. Photo: automatic folding umbrellas in four colors with price details.">
+                                    <h3>Automatic Folding Umbrella</h3>
+                                    <p class="price">₱250.00</p>
+                                    <p class="bulk-price">₱220.00 each for 50+ pcs</p>
+                                    <button type="button" class="btn btn-small view-btn" data-id="33">View &amp; Personalize</button>
+                                </article>
+                            </div>
+                            <div class="product-item">
+                                <article class="product-card" data-category="umbrellas">
+                                    <img loading="lazy" src="images/umbrella-27-auto.jpg" alt="Umbrella, a rain and sun umbrella that can be printed or engraved with a name or logo. Photo: closed 27-inch automatic umbrellas in green, blue, red, black, white and yellow.">
+                                    <h3>27&quot; Automatic Umbrella, 2 Folds</h3>
+                                    <p class="price">₱320.00</p>
+                                    <p class="bulk-price">₱270.00 each for 50+ pcs</p>
+                                    <button type="button" class="btn btn-small view-btn" data-id="34">View &amp; Personalize</button>
+                                </article>
+                            </div>
+                            <div class="product-item">
+                                <article class="product-card" data-category="umbrellas">
+                                    <img loading="lazy" src="images/umbrella-27-straight.jpg" alt="Umbrella, a rain and sun umbrella that can be printed or engraved with a name or logo. Photo: 27-inch straight umbrellas in many colors, closed and opened.">
+                                    <h3>27&quot; Straight Umbrella</h3>
+                                    <p class="price">₱280.00</p>
+                                    <p class="bulk-price">₱230.00 each for 50+ pcs</p>
+                                    <button type="button" class="btn btn-small view-btn" data-id="35">View &amp; Personalize</button>
+                                </article>
+                            </div>
+                            <div class="product-item">
+                                <article class="product-card" data-category="umbrellas">
+                                    <img loading="lazy" src="images/umbrella-mini-1.jpg" alt="Umbrella, a rain and sun umbrella that can be printed or engraved with a name or logo. Photo: navy mini pocket umbrellas with cases printed with names in gold.">
+                                    <h3>Mini / Pocket Umbrella, Manual</h3>
+                                    <p class="price">₱350.00</p>
+                                    <p class="bulk-price">₱310.00 each for 50+ pcs</p>
+                                    <button type="button" class="btn btn-small view-btn" data-id="36">View &amp; Personalize</button>
+                                </article>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="category-section" id="cat-bags">
+                        <h2>Bags &amp; Tags</h2>
+
+                        <div class="product-grid">
+                            <div class="product-item">
+                                <article class="product-card" data-category="bags">
+                                    <img loading="lazy" src="images/personalized-bag-1.jpg" alt="Personalized jute bag, a sturdy natural-color jute (burlap) tote bag printed with an initial, flower design or name. Photo: a small bag with a flower design and a name.">
+                                    <h3>Personalized Bag</h3>
+                                    <p class="price">from ₱250.00</p>
+                                    <button type="button" class="btn btn-small view-btn" data-id="30">View &amp; Personalize</button>
+                                </article>
+                            </div>
+                            <div class="product-item">
+                                <article class="product-card" data-category="bags">
+                                    <img loading="lazy" src="images/tote-bag-1.jpg" alt="Tote bag, a reusable canvas or cloth shopping bag printed with a company logo or design, popular for events and giveaways. Photo: dark blue bags printed with a white company logo.">
+                                    <h3>Personalized Tote Bag</h3>
+                                    <p class="price">from ₱100.00</p>
+                                    <button type="button" class="btn btn-small view-btn" data-id="29">View &amp; Personalize</button>
+                                </article>
+                            </div>
+                            <div class="product-item">
+                                <article class="product-card" data-category="bags">
+                                    <img loading="lazy" src="images/bag-strap.jpg" alt="Personalized bag strap or tag, a fabric strap with a printed name or design that you tie on a bag to identify it, great as a giveaway. Photo: rows of straps with printed names.">
+                                    <h3>Personalized Bag Strap / Tag</h3>
+                                    <p class="price">₱60.00</p>
+                                    <button type="button" class="btn btn-small view-btn" data-id="31">View &amp; Personalize</button>
+                                </article>
+                            </div>
+                            <div class="product-item">
+                                <article class="product-card" data-category="bags">
+                                    <img loading="lazy" src="images/pvc-bag-tag-1.jpg" alt="PVC bag tag, a printed plastic luggage or bag tag with a loop strap, with your photo, name and contact details, and often a matching keychain. Photo: several tags with straps on a desk.">
+                                    <h3>PVC Bag Tag</h3>
+                                    <p class="price">₱80.00</p>
+                                    <button type="button" class="btn btn-small view-btn" data-id="32">View &amp; Personalize</button>
+                                </article>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="category-section" id="cat-stationery">
+                        <h2>Notebooks, Pens &amp; Stationery</h2>
+
+                        <div class="product-grid">
+                            <div class="product-item">
+                                <article class="product-card" data-category="stationery">
+                                    <img loading="lazy" src="images/mongol-pencils-1.jpg" alt="Mongol pencils, a pack of six classic yellow pencils with pink erasers, with a name printed on every pencil. Photo: a bundle of pencils with names printed.">
+                                    <h3>Mongol Pencils (6 pcs)</h3>
+                                    <p class="price">₱100.00</p>
+                                    <button type="button" class="btn btn-small view-btn" data-id="26">View &amp; Personalize</button>
+                                </article>
+                            </div>
+                            <div class="product-item">
+                                <article class="product-card" data-category="stationery">
+                                    <img loading="lazy" src="images/notebook.jpg" alt="Notebook, a plain notebook that can be personalized with a name. Photo: notebooks wrapped in clear plastic.">
+                                    <h3>Personalized Notebook</h3>
+                                    <p class="price">from ₱120.00</p>
+                                    <button type="button" class="btn btn-small view-btn" data-id="21">View &amp; Personalize</button>
+                                </article>
+                            </div>
+                            <div class="product-item">
+                                <article class="product-card" data-category="stationery">
+                                    <img loading="lazy" src="images/bamboo-notebook-1.jpg" alt="Bamboo-cover notebook, a spiral notebook with a wood-look bamboo cover that is laser-engraved with a name, quote or logo and comes with a ballpen. Photo: a notebook with a name engraved on the cover.">
+                                    <h3>Bamboo Notebook</h3>
+                                    <p class="price">from ₱100.00</p>
+                                    <button type="button" class="btn btn-small view-btn" data-id="20">View &amp; Personalize</button>
+                                </article>
+                            </div>
+                            <div class="product-item">
+                                <article class="product-card" data-category="stationery">
+                                    <img loading="lazy" src="images/business-notebook-1.jpg" alt="Business notebook, a leather-look planner or organizer notebook that can be personalized with a name or logo. Photo: notebooks in black, blue and gray.">
+                                    <h3>Business Notebook</h3>
+                                    <p class="price">₱199.00</p>
+                                    <button type="button" class="btn btn-small view-btn" data-id="22">View &amp; Personalize</button>
+                                </article>
+                            </div>
+                            <div class="product-item">
+                                <article class="product-card" data-category="stationery">
+                                    <img loading="lazy" src="images/notepads.jpg" alt="Personalized notepad, a 50-sheet notepad with a printed cover design and a name. Photo: floral blue notepads, each with a name.">
+                                    <h3>Notepads (50 sheets)</h3>
+                                    <p class="price">from ₱30.00</p>
+                                    <button type="button" class="btn btn-small view-btn" data-id="23">View &amp; Personalize</button>
+                                </article>
+                            </div>
+                            <div class="product-item">
+                                <article class="product-card" data-category="stationery">
+                                    <img loading="lazy" src="images/bamboo-pen-clear-case-1.jpg" alt="Bamboo pen with a clear case, an eco-friendly ballpen made of bamboo that is laser-engraved with a name or logo and kept in a clear plastic case. Photo: three pens engraved with names.">
+                                    <h3>Bamboo Pen with Clear Case</h3>
+                                    <p class="price">₱80.00</p>
+                                    <button type="button" class="btn btn-small view-btn" data-id="24">View &amp; Personalize</button>
+                                </article>
+                            </div>
+                            <div class="product-item">
+                                <article class="product-card" data-category="stationery">
+                                    <img loading="lazy" src="images/eco-bamboo-pen-1.jpg" alt="Eco bamboo pen with case, a bamboo or wooden ballpen kept in a wooden pen case, both engraved with a name or company logo. Photo: several engraved pen cases on a table.">
+                                    <h3>Eco Bamboo Pen with Case</h3>
+                                    <p class="price">₱300.00</p>
+                                    <button type="button" class="btn btn-small view-btn" data-id="25">View &amp; Personalize</button>
+                                </article>
+                            </div>
+                            <div class="product-item">
+                                <article class="product-card" data-category="stationery">
+                                    <img loading="lazy" src="images/pencil-case.jpg" alt="Canvas pencil case, a zip pouch for pens and pencils that is printed in full color with your photo or design. Photo: a case printed with colorful cartoon characters, with pencils.">
+                                    <h3>Canvas Pencil Case</h3>
+                                    <p class="price">₱60.00</p>
+                                    <button type="button" class="btn btn-small view-btn" data-id="27">View &amp; Personalize</button>
+                                </article>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="category-section" id="cat-tech">
+                        <h2>Tech &amp; Desk Items</h2>
+
+                        <div class="product-grid">
+                            <div class="product-item">
+                                <article class="product-card" data-category="tech">
+                                    <img loading="lazy" src="images/wooden-clock-1.jpg" alt="Wooden clock, a wooden desk or wall clock laser-engraved with a portrait, family photo, name or quote, as a gift or keepsake. Photo: a desk clock engraved with a woman's portrait and a Bible verse.">
+                                    <h3>Wooden Clock</h3>
+                                    <p class="price">₱700.00</p>
+                                    <button type="button" class="btn btn-small view-btn" data-id="16">View &amp; Personalize</button>
+                                </article>
+                            </div>
+                            <div class="product-item">
+                                <article class="product-card" data-category="tech">
+                                    <img loading="lazy" src="images/mini-standee-1.jpg" alt="Mini standee, a small standing display of printed acrylic or board shaped like your design, such as cake toppers or couple keepsakes, with a stand at the back. Photo: a white standee seen from the back.">
+                                    <h3>Mini Standee</h3>
+                                    <p class="price">from ₱130.00</p>
+                                    <button type="button" class="btn btn-small view-btn" data-id="18">View &amp; Personalize</button>
+                                </article>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="category-section" id="cat-kitchen">
+                        <h2>Kitchen &amp; Dining</h2>
+
+                        <div class="product-grid">
+                            <div class="product-item">
+                                <article class="product-card" data-category="kitchen">
+                                    <img loading="lazy" src="images/cutlery-set-1.jpg" alt="Stainless cutlery set, a spoon and fork set with wooden handles and a clear case, with the handle engraved with a name, good for gifts and giveaways. Photo: sets wrapped as gifts and tied with twine.">
+                                    <h3>Stainless Cutlery Set</h3>
+                                    <p class="price">₱200.00</p>
+                                    <button type="button" class="btn btn-small view-btn" data-id="8">View &amp; Personalize</button>
+                                </article>
+                            </div>
+                            <div class="product-item">
+                                <article class="product-card" data-category="kitchen">
+                                    <img loading="lazy" src="images/kitchen-utensils-1.jpg" alt="Wooden kitchen cooking utensils, a set of wooden spoons and spatulas that are safe for cooking, engraved with a name. Photo: utensils engraved with a name beside a wooden holder.">
+                                    <h3>Kitchen Cooking Utensils (8 pcs)</h3>
+                                    <p class="price">₱350.00</p>
+                                    <button type="button" class="btn btn-small view-btn" data-id="9">View &amp; Personalize</button>
+                                </article>
+                            </div>
+                            <div class="product-item">
+                                <article class="product-card" data-category="kitchen">
+                                    <img loading="lazy" src="images/chopping-board-1.jpg" alt="Wooden chopping board, a walnut-colored wood board for cutting and serving food, laser-engraved with a name, family name or design, popular as a gift. Photo: a board with a handle and an engraved heart design with a name.">
+                                    <h3>Chopping Board</h3>
+                                    <p class="price">₱700.00</p>
+                                    <button type="button" class="btn btn-small view-btn" data-id="10">View &amp; Personalize</button>
+                                </article>
+                            </div>
+                            <div class="product-item">
+                                <article class="product-card" data-category="kitchen">
+                                    <img loading="lazy" src="images/bottle-opener-1.jpg" alt="Wooden bottle opener, a round wood or bamboo bottle opener with a steel opener inside, engraved with a name or logo and often used as a keychain or fridge magnet. Photo: a hand holding one engraved with a name as a keychain.">
+                                    <h3>Bottle Opener (Wooden or Ref Magnet)</h3>
+                                    <p class="price">₱100.00 – ₱130.00</p>
+                                    <button type="button" class="btn btn-small view-btn" data-id="11">View &amp; Personalize</button>
+                                </article>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="category-section" id="cat-keychains">
+                        <h2>Keychains, Magnets &amp; Pins</h2>
+
+                        <div class="product-grid">
+                            <div class="product-item">
+                                <article class="product-card" data-category="keychains">
+                                    <img loading="lazy" src="images/wooden-keychain-1.jpg" alt="Wooden keychain, a small wooden tag with a metal ring, laser-engraved with a name or photo. Photo: keychains engraved with names and portraits.">
+                                    <h3>Wooden Keychain</h3>
+                                    <p class="price">from ₱50.00</p>
+                                    <button type="button" class="btn btn-small view-btn" data-id="13">View &amp; Personalize</button>
+                                </article>
+                            </div>
+                            <div class="product-item">
+                                <article class="product-card" data-category="keychains">
+                                    <img loading="lazy" src="images/colored-keychain-1.jpg" alt="Colored keychain, a small printed keychain with a metal ring, made with your photo, logo or design in full color. Photo: small square keychains printed with a round logo.">
+                                    <h3>Colored Wooden Keychain</h3>
+                                    <p class="price">₱30.00</p>
+                                    <button type="button" class="btn btn-small view-btn" data-id="14">View &amp; Personalize</button>
+                                </article>
+                            </div>
+                            <div class="product-item">
+                                <article class="product-card" data-category="keychains">
+                                    <img loading="lazy" src="images/ref-magnet-1.jpg" alt="Ref magnet, a wooden or printed fridge magnet in a round or square shape, engraved or printed with your photo, name or quote. Photo: three square magnets printed with cartoon characters.">
+                                    <h3>Ref Magnet (Round or Square)</h3>
+                                    <p class="price">₱50.00</p>
+                                    <button type="button" class="btn btn-small view-btn" data-id="15">View &amp; Personalize</button>
+                                </article>
+                            </div>
+                            <div class="product-item">
+                                <article class="product-card" data-category="keychains">
+                                    <img loading="lazy" src="images/badges-pins-1.jpg" alt="Pin-back badge, a small round button badge with a safety pin on the back that you wear on clothes or bags, custom printed with your design or text. Photo: many white badges printed with &quot;World's Best Dad&quot;.">
+                                    <h3>Personalized Badges &amp; Pins</h3>
+                                    <p class="price">from ₱15.00</p>
+                                    <button type="button" class="btn btn-small view-btn" data-id="17">View &amp; Personalize</button>
+                                </article>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="category-section" id="cat-personal">
+                        <h2>Personal &amp; Lifestyle Items</h2>
+
+                        <div class="product-grid">
+                            <div class="product-item">
+                                <article class="product-card" data-category="personal">
+                                    <img loading="lazy" src="images/wooden-hairbrush-1.jpg" alt="Wooden hairbrush, a paddle hairbrush with a wooden handle, laser-engraved with a name, logo or portrait. Photo: a hand holding one engraved with a portrait.">
+                                    <h3>Wooden Hairbrush</h3>
+                                    <p class="price">₱120.00</p>
+                                    <button type="button" class="btn btn-small view-btn" data-id="37">View &amp; Personalize</button>
+                                </article>
+                            </div>
+                            <div class="product-item">
+                                <article class="product-card" data-category="personal">
+                                    <img loading="lazy" src="images/wooden-pocket-comb-2.jpg" alt="Wooden pocket comb, a small wooden comb that fits in a pocket or bag, engraved with a name. Photo: combs engraved with a name on a red background.">
+                                    <h3>Wooden Pocket Comb</h3>
+                                    <p class="price">₱50.00</p>
+                                    <button type="button" class="btn btn-small view-btn" data-id="38">View &amp; Personalize</button>
+                                </article>
+                            </div>
+                            <div class="product-item">
+                                <article class="product-card" data-category="personal">
+                                    <img loading="lazy" src="images/wooden-swiss-knife-1.jpg" alt="Wooden Swiss knife, a pocket multi-tool knife with a wooden handle, engraved with a name, good as a gift for men. Photo: the knife with all its tools opened.">
+                                    <h3>Wooden Swiss Knife</h3>
+                                    <p class="price">₱200.00</p>
+                                    <button type="button" class="btn btn-small view-btn" data-id="39">View &amp; Personalize</button>
+                                </article>
+                            </div>
+                            <div class="product-item">
+                                <article class="product-card" data-category="personal">
+                                    <img loading="lazy" src="images/jewelry-box-1.jpg" alt="Mini jewelry box, a small leather-look box with compartments for rings and earrings, personalized with a name in gold or white lettering. Photo: a collage of boxes with names in gold.">
+                                    <h3>Mini Jewelry Box</h3>
+                                    <p class="price">₱150.00</p>
+                                    <button type="button" class="btn btn-small view-btn" data-id="19">View &amp; Personalize</button>
+                                </article>
+                            </div>
+                        </div>
+                    </section>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <section id="productDetail">
+            <div class="container">
+                
+                <button type="button" class="btn btn-small btn-outline" id="backToProducts">← Back to Products</button>
+
+                <div class="detail-top">
+
+                    <div class="gallery">
+                        <div class="preview-box">
+                            <img id="detailImg" src="" alt="Product photo">
+                            <button type="button" class="gallery-arrow arrow-prev" id="photoPrev" aria-label="Previous photo">&#10094;</button>
+                            <button type="button" class="gallery-arrow arrow-next" id="photoNext" aria-label="Next photo">&#10095;</button>
+                            <span class="photo-count" id="photoCount"></span>
+                        </div>
+                        <div class="thumbs" id="thumbs"></div>
+                        <p class="hint" id="photoOption"></p>
+                    </div>
+
+                    <div>
+                        <h2 id="detailName"></h2>
+                        <p class="detail-price" id="detailPrice"></p>
+                        <p id="detailDesc"></p>
+
+                        <div class="alert alert-warning bulk-alert" id="bulkAlert"></div>
+
+                        <div id="groupRow">
+                            <p class="option-label" id="groupName">Type</p>
+                            <div class="options" id="groupOptions"></div>
+                        </div>
+
+                        <p class="option-label" id="optionName">Option</p>
+                        <div class="options" id="sizeOptions"></div>
+
+                        <div id="colorRow">
+                            <p class="option-label">Color</p>
+                            <div class="options" id="colorOptions"></div>
+                        </div>
+
+                        <p class="option-label">Amount</p>
+                        <div class="amount-box">
+                            <button type="button" id="amountMinus" aria-label="Less">−</button>
+
+                            <input type="number" id="amountValue" value="1" min="1" max="500" aria-label="Amount">
+                            <button type="button" id="amountPlus" aria-label="More">+</button>
+                        </div>
+                        <p class="hint">Maximum of 500 pieces per item.</p>
+
+                        <div class="detail-buttons">
+                            <button type="button" class="btn" id="addToCart">Add to Cart</button>
+                            <button type="button" class="btn btn-outline" id="buyNow">Buy Now</button>
+                        </div>
+                        <p class="need-hint" id="needHint"></p>
+                        <p class="hint" id="colorNote"></p>
+                    </div>
+                </div>
+
+                <div class="personalize">
+                    <h2>Personalize your item here...</h2>
+
+                    <div class="design-needs">
+                        <p class="option-label" id="designTitle"></p>
+                        <p class="hint" id="designHint"></p>
+                        <div id="designSlots"></div>
+                    </div>
+
+                    <div class="tabs">
+                        <button type="button" class="tab-btn active" data-tab="tabPrint" id="tabPrintBtn">Print Type</button>
+                        <button type="button" class="tab-btn" data-tab="tabText" id="tabTextBtn"><svg class="tab-icon" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M2 12.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5m0-3a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 0 1h-11a.5.5 0 0 1-.5-.5m0-3a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5m0-3a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 0 1h-11a.5.5 0 0 1-.5-.5"/></svg> Text style</button>
+                    </div>
+
+                    <div class="tab-panel" id="tabPrint">
+                        <div id="printTypeOptions"></div>
+                    </div>
+
+                    <div class="tab-panel" id="tabText">
+                        <div class="text-tools">
+                            <div>
+                                <label for="fontSelect" class="form-label">Font</label>
+
+                                <select id="fontSelect" class="form-select"></select>
+                                <p class="hint">Preview only. We use the actual font when making your item.</p>
+                            </div>
+                            <div id="colorBox">
+                                <label>Color: <span id="textColorName">White</span></label>
+                                <div class="swatches">
+                                    <button type="button" class="swatch active" data-color="#FFFFFF" data-name="White" aria-label="White"></button>
+                                    <button type="button" class="swatch" data-color="#1E1B18" data-name="Black" aria-label="Black"></button>
+                                    <button type="button" class="swatch" data-color="#D4A017" data-name="Gold" aria-label="Gold"></button>
+                                    <button type="button" class="swatch" data-color="#C0C0C0" data-name="Silver" aria-label="Silver"></button>
+                                    <button type="button" class="swatch" data-color="#CE4458" data-name="Pink" aria-label="Pink"></button>
+                                    <button type="button" class="swatch" data-color="#1F4E9C" data-name="Blue" aria-label="Blue"></button>
+                                    <button type="button" class="swatch" data-color="#5A3A1E" data-name="Wood Brown" aria-label="Wood brown"></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="popup-overlay" id="popup">
+        <div class="popup-box" role="dialog" aria-modal="true">
+            <h2 id="popupTitle"></h2>
+            <p id="popupText"></p>
+            <div id="popupButtons"></div>
+        </div>
+    </div>
+
+    <div class="login-overlay" id="loginScreen">
+        <div class="login-box" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+            <a class="logo-link" href="index.html" aria-label="KCB Shop home"><img class="logo logo-wide" src="images/kcb-logo-wide.png" alt="KCB Shop logo"></a>
+            <h2 id="loginTitle">Welcome back</h2>
+            <p class="hint" id="loginSubtitle">Log in to your account</p>
+            <div class="alert alert-warning" id="loginNotice"></div>
+
+            <div class="login-tabs">
+                <button type="button" class="login-tab active" id="tabLogin">Log in</button>
+                <button type="button" class="login-tab" id="tabRegister">Register</button>
+            </div>
+
+            <form id="loginForm" novalidate>
+                <div class="form-group">
+                    <label for="loginEmail" class="form-label">Email</label>
+                    <input type="email" id="loginEmail" class="form-control" placeholder="you@example.com">
+                    <div class="invalid-feedback">Please enter a valid email address.</div>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword" class="form-label">Password</label>
+                    <input type="password" id="loginPassword" class="form-control" placeholder="At least 8 characters">
+                    <div class="invalid-feedback">Password must be at least 8 characters.</div>
+                    <div class="form-check show-password">
+                        <input class="form-check-input" type="checkbox" id="showLoginPassword">
+                        <label class="form-check-label" for="showLoginPassword">Show password</label>
+                    </div>
+                </div>
+                <a href="#" class="forgot-link" id="forgotLink">Forgot password?</a>
+                <button type="submit" class="btn login-wide">Log in</button>
+            </form>
+
+            <form id="registerForm" novalidate>
+                <div class="form-group">
+                    <label for="registerName" class="form-label">Full name</label>
+                    <input type="text" id="registerName" class="form-control" placeholder="Your name">
+                    <div class="invalid-feedback">Please type your name (letters only).</div>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail" class="form-label">Email</label>
+                    <input type="email" id="registerEmail" class="form-control" placeholder="you@example.com">
+                    <div class="invalid-feedback">Please enter a valid email address.</div>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword" class="form-label">Password</label>
+                    <input type="password" id="registerPassword" class="form-control" placeholder="At least 8 characters">
+                    <div class="invalid-feedback">Your password must be at least 8 characters.</div>
+                    <div class="form-check show-password">
+                        <input class="form-check-input" type="checkbox" id="showRegisterPassword">
+                        <label class="form-check-label" for="showRegisterPassword">Show password</label>
+                    </div>
+                </div>
+                <button type="submit" class="btn login-wide">Create account</button>
+            </form>
+
+            <div class="login-or"><span>or</span></div>
+            <button type="button" class="guest-btn" id="guestBtn">Continue as guest</button>
+            <p class="hint" id="guestHint">Guests can look around, but must log in to add items to the cart.</p>
+            <p id="loginMessage" role="alert"></p>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="container">
+
+            <div class="footer-inner">
+                <div class="footer-brand">
+                    <a class="logo-link" href="index.html" aria-label="KCB Shop home"><img class="logo logo-wide" src="images/kcb-logo-wide.png" alt="KCB Shop logo"></a>
+                    <p>KCB Shop (KatheClarkBruce Online Shop) makes personalized and customized gifts, souvenirs, and giveaways from San Jose Del Monte, Bulacan. Uniquely yours, exceptionally crafted.</p>
+                </div>
+                <div class="footer-links">
+                    <h2>Quick Links</h2>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="reviews.html">Reviews</a></li>
+                        <li><a href="faqs.html">FAQs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h2>Find Us</h2>
+                    <ul>
+                        <li>📞 0939 939 9136 (Call, SMS, Viber, WhatsApp)</li>
+                        <li>✉️ <a href="mailto:kcbshop.ph@gmail.com">kcbshop.ph@gmail.com</a></li>
+                        <li>📍 San Jose Del Monte, Bulacan</li>
+                    </ul>
+                </div>
+                <div class="footer-follow">
+                    <h2>Follow Us</h2>
+                    <ul>
+                        <li><a href="https://web.facebook.com/people/KCB-Shop/100063791995135/" target="_blank" rel="noopener">Facebook: KCB Online Shop</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <small>&copy; 2026 KCB Shop. All rights reserved.</small>
+
+                <button class="back-to-top" onclick="scrollToTop()">↑ Back to top</button>
+            </div>
+        </div>
+    </footer>
+
+    <script src="products.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

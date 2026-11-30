@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="format-detection" content="telephone=no">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="KCB Shop – personalized engraved and printed gifts, souvenirs, and giveaways from San Jose Del Monte, Bulacan.">
+    <title>My Orders | KCB Shop</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="icon" href="images/kcb-favicon.png">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" aria-label="KCB Shop home"><img class="logo logo-wide" src="images/kcb-logo-wide.png" alt="KCB Shop logo"></a>
+            <span class="header-tagline">Personalized gifts, souvenirs &amp; giveaways</span>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">☰</button>
+
+            <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="reviews.html">Reviews</a></li>
+                    <li><a href="faqs.html">FAQs</a></li>
+                    <li class="orders-only"><a href="orders.html" aria-current="page">My Orders</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section>
+            <div class="container">
+                <h1 class="page-title">My Orders (<span id="orderCount">0</span>)</h1>
+
+                <div id="loginNeeded" class="empty-note">
+                    <p>Please log in to see your orders.</p>
+                    <a class="btn btn-small" href="products.html">Go to Products to log in</a>
+                </div>
+
+                <div class="orders-layout">
+
+                    <div class="order-tabs">
+                        <button type="button" class="order-tab active" data-status="All">All Orders</button>
+                        <button type="button" class="order-tab" data-status="In Progress">In Progress</button>
+                        <button type="button" class="order-tab" data-status="Delivered">Delivered</button>
+                        <button type="button" class="order-tab" data-status="Cancelled">Cancelled</button>
+                    </div>
+
+                    <div>
+
+                        <div id="ordersView">
+                            <div id="ordersList"></div>
+                        </div>
+
+                        <div id="orderDetail">
+                            <h2 class="page-title">Order Details</h2>
+                            <div class="order-detail-box">
+                                <div class="top">
+                                    <h3 id="detailProduct"></h3>
+                                    <span class="status-badge delivered" id="detailStatus"></span>
+                                </div>
+                                <p class="hint" id="detailOrderId"></p>
+                                <p class="hint" id="detailInfo"></p>
+                                <div id="detailNotes"></div>
+                                <ul class="timeline" id="timeline"></ul>
+                                <a class="btn btn-small" href="reviews.html" id="writeReview">Write a Review</a>
+                                <button type="button" class="btn btn-small btn-outline" id="cancelOrder">Cancel Order</button>
+                            </div>
+                            <button type="button" class="btn btn-small btn-outline" id="backToOrders">← Back to My Orders</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="popup-overlay" id="popup">
+        <div class="popup-box" role="dialog" aria-modal="true">
+            <h2 id="popupTitle"></h2>
+            <p id="popupText"></p>
+            <div id="popupButtons"></div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="container">
+
+            <div class="footer-inner">
+                <div class="footer-brand">
+                    <a class="logo-link" href="index.html" aria-label="KCB Shop home"><img class="logo logo-wide" src="images/kcb-logo-wide.png" alt="KCB Shop logo"></a>
+                    <p>KCB Shop (KatheClarkBruce Online Shop) makes personalized and customized gifts, souvenirs, and giveaways from San Jose Del Monte, Bulacan. Uniquely yours, exceptionally crafted.</p>
+                </div>
+                <div class="footer-links">
+                    <h2>Quick Links</h2>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="reviews.html">Reviews</a></li>
+                        <li><a href="faqs.html">FAQs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h2>Find Us</h2>
+                    <ul>
+                        <li>📞 0939 939 9136 (Call, SMS, Viber, WhatsApp)</li>
+                        <li>✉️ <a href="mailto:kcbshop.ph@gmail.com">kcbshop.ph@gmail.com</a></li>
+                        <li>📍 San Jose Del Monte, Bulacan</li>
+                    </ul>
+                </div>
+                <div class="footer-follow">
+                    <h2>Follow Us</h2>
+                    <ul>
+                        <li><a href="https://web.facebook.com/people/KCB-Shop/100063791995135/" target="_blank" rel="noopener">Facebook: KCB Online Shop</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <small>&copy; 2026 KCB Shop. All rights reserved.</small>
+
+                <button class="back-to-top" onclick="scrollToTop()">↑ Back to top</button>
+            </div>
+        </div>
+    </footer>
+
+    <script src="products.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
