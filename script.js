@@ -2468,8 +2468,10 @@ function showReviews() {
         html = html + `<article class="review-card">
                 <p class="review-name"></p>
                 <p class="stars">${stars(list[i].rating)}</p>
+                <p class="review-product"></p>
                 <p class="hint review-details"></p>
                 <p class="review-text"></p>
+                <img class="review-photo" alt="">
             </article>`;
     }
     if (list.length === 0) {
@@ -2481,8 +2483,22 @@ function showReviews() {
     for (let i = 0; i < list.length; i++) {
         const card = reviewList.children[i];
         card.querySelector(".review-name").textContent = list[i].name;
-        card.querySelector(".review-details").textContent = list[i].details;
+        card.querySelector(".review-product").textContent = reviewProduct.name;
+        const detailsLine = card.querySelector(".review-details");
+        if (list[i].details === "" || list[i].details === reviewProduct.name) {
+            detailsLine.style.display = "none";
+        } else {
+            detailsLine.textContent = list[i].details;
+        }
         card.querySelector(".review-text").textContent = list[i].text;
+        const photoBox = card.querySelector(".review-photo");
+        if (list[i].photo !== undefined) {
+            photoBox.setAttribute("src", list[i].photo);
+            photoBox.setAttribute("alt", "Photo from " + list[i].name);
+            photoBox.style.display = "block";
+        } else {
+            photoBox.style.display = "none";
+        }
     }
 }
 
@@ -2545,6 +2561,155 @@ function isBetter(a, b, sortBy) {
     return a.sum * b.count > b.sum * a.count;
 }
 
+// LOGIN FOR REVIEWS: only a logged-in customer can write a review.
+// The login itself is on the Products page, so this page only reads the saved login (sessionStorage "kcbUser").
+// Lesson: sessionStorage, JSON.parse, if/else, try/catch, DOM display.
+function reviewUser() {
+    try {
+        const saved = sessionStorage.getItem("kcbUser");
+        if (saved !== null) {
+            return JSON.parse(saved);
+        }
+    } catch (error) {
+        return null;
+    }
+    return null;
+}
+
+// showReviewFormOrLogin: shows the form for a logged-in customer (with the name filled in), or the "please log in" box.
+function showReviewFormOrLogin() {
+    const user = reviewUser();
+    const form = document.getElementById("reviewForm");
+    const needLogin = document.getElementById("reviewLoginNeeded");
+    if (user === null) {
+        form.style.display = "none";
+        needLogin.style.display = "block";
+    } else {
+        form.style.display = "block";
+        needLogin.style.display = "none";
+        const nameBox = document.getElementById("reviewerName");
+        if (nameBox.value.trim() === "") {
+            nameBox.value = user.name;
+        }
+    }
+}
+
+// REVIEW OPTIONS: the boxes under "What did you order?" depend on the product.
+// A product only shows the rows it really has (type, size/option, color).
+// Lesson: functions, if/else, for loops, arrays; it reuses buildOptionButtons from the Products page.
+let reviewGroup = "";
+let reviewVariant = "";
+let reviewColor = "";
+
+// clearReviewChoice: removes the highlight so nothing is chosen until the customer picks.
+function clearReviewChoice(boxId) {
+    for (let button of document.getElementById(boxId).children) {
+        button.className = "option-btn";
+    }
+}
+
+// buildReviewColors: shows the color boxes of the chosen size/type (only if the product has colors).
+function buildReviewColors() {
+    let colorList = reviewProduct.colors;
+    for (let variant of reviewProduct.variants) {
+        if (variant.label === reviewVariant && variant.colors !== undefined) {
+            colorList = variant.colors;
+        }
+    }
+    const colorRow = document.getElementById("reviewColorRow");
+    reviewColor = "";
+    if (reviewVariant === "" || !colorList) {
+        colorRow.style.display = "none";
+    } else if (colorList.length === 1) {
+        reviewColor = colorList[0];
+        colorRow.style.display = "none";
+    } else {
+        colorRow.style.display = "block";
+        buildOptionButtons(colorList, "reviewColorOptions", function (value) {
+            reviewColor = value;
+        });
+        clearReviewChoice("reviewColorOptions");
+    }
+}
+
+// buildReviewSizes: shows the size/option boxes (only the ones of the chosen type).
+function buildReviewSizes() {
+    const sizeRow = document.getElementById("reviewSizeRow");
+    const hasGroups = reviewProduct.variants[0].group !== undefined;
+    let labels = [];
+    let names = [];
+    for (let variant of reviewProduct.variants) {
+        if (!hasGroups || variant.group === reviewGroup) {
+            labels.push(variant.label);
+            if (variant.short !== undefined) {
+                names.push(variant.short);
+            } else {
+                names.push(variant.label);
+            }
+        }
+    }
+    reviewVariant = "";
+    if (hasGroups && reviewGroup === "") {
+        sizeRow.style.display = "none";
+    } else if (labels.length === 1) {
+        reviewVariant = labels[0];
+        sizeRow.style.display = "none";
+    } else {
+        sizeRow.style.display = "block";
+        document.getElementById("reviewSizeName").textContent =
+            reviewProduct.optionName === undefined ? "Option" : reviewProduct.optionName;
+        buildOptionButtons(labels, "reviewSizeOptions", function (value) {
+            reviewVariant = value;
+            buildReviewColors();
+        }, names);
+        clearReviewChoice("reviewSizeOptions");
+    }
+    buildReviewColors();
+}
+
+// buildReviewOptions: builds the rows for the product that is open.
+function buildReviewOptions() {
+    const groupRow = document.getElementById("reviewGroupRow");
+    reviewGroup = "";
+    if (reviewProduct.variants[0].group !== undefined) {
+        groupRow.style.display = "block";
+        document.getElementById("reviewGroupName").textContent =
+            reviewProduct.groupName === undefined ? "Type" : reviewProduct.groupName;
+        let groupList = [];
+        for (let variant of reviewProduct.variants) {
+            if (!listHas(groupList, variant.group)) {
+                groupList.push(variant.group);
+            }
+        }
+        buildOptionButtons(groupList, "reviewGroupOptions", function (value) {
+            reviewGroup = value;
+            buildReviewSizes();
+        });
+        clearReviewChoice("reviewGroupOptions");
+    } else {
+        groupRow.style.display = "none";
+    }
+    buildReviewSizes();
+    const anyRow = document.getElementById("reviewGroupRow").style.display === "block" ||
+                   document.getElementById("reviewSizeRow").style.display === "block" ||
+                   document.getElementById("reviewColorRow").style.display === "block";
+    document.getElementById("reviewOptionsBox").style.display = anyRow ? "block" : "none";
+}
+
+// reviewDetailsText: the text that is saved under the reviewer's name (color / size or type).
+function reviewDetailsText() {
+    let text = "";
+    const hasSizes = reviewProduct.variants.length > 1;
+    if (reviewColor !== "" && hasSizes) {
+        text = reviewColor + " / " + reviewVariant;
+    } else if (reviewColor !== "") {
+        text = reviewColor;
+    } else if (hasSizes) {
+        text = reviewVariant;
+    }
+    return text;
+}
+
 // openReviews: opens the reviews of the product whose button was pressed.
 function openReviews(button) {
     reviewProduct = getProductById(Number(button.getAttribute("data-id")));
@@ -2552,6 +2717,8 @@ function openReviews(button) {
     document.getElementById("reviewName").textContent = reviewProduct.name;
     document.getElementById("reviewImg").setAttribute("src", reviewProduct.img);
     document.getElementById("reviewImg").setAttribute("alt", altFor(reviewProduct.img, reviewProduct.name));
+    buildReviewOptions();
+    showReviewFormOrLogin();
     showReviews();
     document.getElementById("reviewCatalog").style.display = "none";
     document.getElementById("reviewDetail").style.display = "block";
@@ -2652,8 +2819,29 @@ if (reviewCategory !== null) {
         document.getElementById("reviewCatalog").style.display = "block";
     });
 
+    // ADDED: shows a small preview of the chosen photo. URL.createObjectURL makes a temporary address for the chosen file.
+    document.getElementById("reviewPhoto").addEventListener("change", function () {
+        const preview = document.getElementById("reviewPhotoPreview");
+        const files = this.files;
+        if (files.length === 0) {
+            preview.style.display = "none";
+            this.classList.remove("is-invalid");
+        } else if (/\.(jpe?g|png)$/i.test(files[0].name) && files[0].size <= 5 * 1024 * 1024) {
+            preview.setAttribute("src", URL.createObjectURL(files[0]));
+            preview.style.display = "block";
+            this.classList.remove("is-invalid");
+        } else {
+            preview.style.display = "none";
+            this.classList.add("is-invalid");
+        }
+    });
+
     document.getElementById("reviewForm").addEventListener("submit", function (event) {
         event.preventDefault();
+        if (reviewUser() === null) {
+            showReviewFormOrLogin();
+            return;
+        }
         const name = document.getElementById("reviewerName").value.trim();
         const text = document.getElementById("reviewText").value.trim();
         const rating = Number(getCheckedValue("rating"));
@@ -2675,6 +2863,21 @@ if (reviewCategory !== null) {
         if (text.length > 300) {
             errors.push("Your review must be 300 characters or less.");
         }
+        const photoInput = document.getElementById("reviewPhoto");
+        const photoFile = photoInput.files.length > 0 ? photoInput.files[0] : null;
+        if (photoFile !== null && !(/\.(jpe?g|png)$/i.test(photoFile.name) && photoFile.size <= 5 * 1024 * 1024)) {
+            errors.push("Please choose a JPG or PNG photo that is 5 MB or smaller.");
+            photoInput.classList.add("is-invalid");
+        } else {
+            photoInput.classList.remove("is-invalid");
+        }
+        if (document.getElementById("reviewGroupRow").style.display === "block" && reviewGroup === "") {
+            errors.push("Please choose the " + document.getElementById("reviewGroupName").textContent.toLowerCase() + " you ordered.");
+        } else if (document.getElementById("reviewSizeRow").style.display === "block" && reviewVariant === "") {
+            errors.push("Please choose the " + document.getElementById("reviewSizeName").textContent.toLowerCase() + " you ordered.");
+        } else if (document.getElementById("reviewColorRow").style.display === "block" && reviewColor === "") {
+            errors.push("Please choose the color you ordered.");
+        }
 
         showFieldState(document.getElementById("reviewerName"), nameOk);
         if (text === "") {
@@ -2693,17 +2896,25 @@ if (reviewCategory !== null) {
             return;
         }
 
-        sampleReviews.push({ productId: reviewProduct.id, name: name, rating: rating,
-                             details: "New review", text: text });
+        const newReview = { productId: reviewProduct.id, name: name, rating: rating,
+                            details: reviewDetailsText(), text: text };
+        if (photoFile !== null) {
+            newReview.photo = URL.createObjectURL(photoFile);
+        }
+        sampleReviews.push(newReview);
         feedback.textContent = "Thank you! Your review was added.";
         feedback.className = "feedback alert alert-success";
         document.getElementById("reviewerName").value = "";
         document.getElementById("reviewText").value = "";
+        photoInput.value = "";
+        document.getElementById("reviewPhotoPreview").style.display = "none";
         clearFieldState(document.getElementById("reviewerName"));
         clearFieldState(document.getElementById("reviewText"));
         ratingRadios.forEach(function (radio) {
             radio.checked = false;
         });
+        buildReviewOptions();
+        showReviewFormOrLogin();
         showReviews();
         fillRatingTags();
         applyReviewView();
